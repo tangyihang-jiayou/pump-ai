@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0187ff">
+<title>吹爆 AI！ · 五轮融资挑战</title>
+<meta name="description" content="一头猪，一张嘴，五轮融资一百亿。按住吹牛，松手拿钱，吹爆一分没有！">
+<meta property="og:title" content="吹爆 AI！你能空手融到多少亿？">
+<meta property="og:description" content="试试把 AI 公司的估值吹上天。五轮融资，最后一把，你敢赌吗？">
+<meta property="og:image" content="https://tangyihang-jiayou.github.io/pump-ai/assets/cover.jpg">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="stylesheet" href="./style.css">
+<link rel="preload" as="image" href="assets/boss.webp">
+<link rel="preload" as="image" href="assets/logo.webp">
+<link rel="preload" as="font" type="font/woff2" href="assets/heavy.woff2" crossorigin>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+ <symbol id="speaker" viewBox="0 0 48 48">
+  <path d="M6 17h8L26 7v34L14 31H6Z" fill="currentColor" stroke-width="3"/>
+  <path d="M32 17q6 7 0 14m5-20q12 13 0 26" stroke-width="4.2" fill="none"/>
+ </symbol>
+ <symbol id="silent" viewBox="0 0 48 48">
+  <path d="M5 17h8L25 7v34L13 31H5Z" fill="currentColor" stroke-width="3"/>
+  <path d="m32 18 11 12m0-12L32 30" stroke-width="4.5" fill="none"/>
+ </symbol>
+ <symbol id="trophy" viewBox="0 0 54 54">
+  <g stroke="#160d39" stroke-width="3.1">
+   <path d="M15 10H3q0 18 17 19m21-19h10Q51 28 34 29" fill="#f9a220"/>
+   <path d="M17 14H8q1 9 11 10m21-10h6q-1 9-11 10" fill="#fff" stroke-width="1.5"/>
+   <path d="M12 6h30q0 23-11 26v7l6 3 1 6H16l1-6 6-3v-7Q12 29 12 6Z" fill="#ffbd06"/>
+   <path d="M13 5h25q0 22-11 24C18 29 14 18 13 5" stroke="none" fill="#ffed3b"/>
+   <path d="M11 5H43M16 48h22" stroke-width="4"/>
+   <path d="M27 10l2.8 5.1 5.7 1-4.2 4.1 1 5.8-5.3-2.7-5.3 2.7 1-5.8-4.2-4.1 5.7-1Z" fill="#ff9127" stroke="none"/>
+   <path d="M16 10l1 5m2 29h14" stroke="white" stroke-width="2.4"/>
+  </g>
+ </symbol>
+ <symbol id="bolt" viewBox="0 0 42 52">
+  <path d="M19 3 3 29h14l-4 20 26-30H25l8-16Z" fill="#ff6921" stroke-width="4"/>
+  <path stroke="none" fill="#fff" d="m20 6-10 17 14-17Z"/>
+ </symbol>
+ <symbol id="hand" viewBox="0 0 88 90">
+  <g stroke-width="5.4" fill="#fff">
+   <path d="m34 66-23-20C1 37 11 27 21 34l8 5L24 12c-1-10 14-13 17-2l4 17c2-6 13-5 15 0 4-4 12-2 13 4 8-4 13 3 12 12l-2 14c-1 6-4 10-7 14L39 78Z"/>
+   <path d="M28 56q25 11 41-2 8-5 13-11c0 14-3 21-10 27l-32 3Z" stroke="none" fill="#c3d9fc"/>
+   <path d="m45 26 2 9m13-8 1 7m12-3 1 6" fill="none" stroke-width="3.5"/>
+   <rect x="36" y="67" width="44" height="15" rx="7" transform="rotate(-7 58 74)" fill="#fff"/>
+  </g>
+ </symbol>
+</svg>
+<main id="game" data-phase="loading">
+ <div id="sky"></div>
+ <canvas id="scene" aria-hidden="true"></canvas>
+ <div class="playfield">
+  <header class="hud">
+   <div class="record"><svg><use href="#trophy"/></svg><span id="recordLabel">最高融资</span><b id="record">0</b><span class="unit" id="recordUnit">亿</span></div>
+   <nav>
+    <button class="round" id="help" aria-label="玩法说明">?</button>
+    <button class="round" id="sound" aria-label="静音"><svg><use href="#speaker"/></svg></button>
+   </nav>
+  </header>
+  <div id="home" hidden>
+   <h1><img class="logo" src="assets/logo.webp" alt="吹爆 AI" draggable="false"></h1>
+  </div>
+  <div id="hudGame" hidden>
+   <div id="pitch" class="pitch">
+    <div class="pitchTag"><span id="round"></span><span id="product"></span></div>
+    <div id="line"></div>
+   </div>
+   <div id="offer"><span id="price"></span><span id="denom">亿</span><i id="mult"></i></div>
+   <div id="meter">
+    <div class="scale"><div class="track"><div class="base"></div><div class="double"></div><div class="triple"></div><div class="mask"></div></div>
+     <span id="pressure">0%</span><div id="needle"></div>
+    </div>
+    <div id="danger">!</div>
+   </div>
+   <div id="notice" hidden><span id="judgement"></span><span id="details"></span></div>
+  </div>
+  <div id="action" hidden>
+   <button id="pump" type="button">
+    <span class="inner"><svg class="bolt"><use href="#bolt"/></svg><span id="cta">按住吹牛</span></span>
+    <svg class="hand"><use href="#hand"/></svg>
+   </button>
+   <div id="hint">松手拿钱，吹爆归零！</div>
+  </div>
+  <div id="decision" hidden>
+   <div class="finalHeading">
+    <h2 id="finalTitle"></h2>
+    <div class="total"><span id="finalAmount"></span><small> 亿</small></div>
+   </div>
+   <div class="receipt">
+    <div id="finalLine"></div>
+    <div id="stat"></div>
+    <div class="options">
+     <button class="secondary" id="secondary"></button>
+     <button class="primary" id="primary"></button>
+    </div>
+   </div>
+  </div>
+  <div id="loader"><b>融资准备中</b><div><i></i></div></div>
+ </div>
+ <div id="status" class="sr" role="status"></div>
+</main>
+<dialog id="guide">
+ <button class="round close" aria-label="关闭">×</button>
+ <h2 id="guideTitle">怎么吹？</h2>
+ <p id="rulesLead">用 <b>5 轮</b> 融到 <b>100 亿</b>，解锁终极对赌。</p>
+ <div class="demo"><i></i><i></i><i></i></div>
+ <div class="rule"><em>1</em><div><strong id="rule1">按住吹牛，松手拿钱</strong><p id="rule1p">按住屏幕或空格键，报价一路涨。</p></div></div>
+ <div class="rule"><em>2</em><div><strong id="rule2">冲到黄区，报价翻倍</strong><p id="rule2p">80% 起两倍，94% 起三倍！</p></div></div>
+ <div class="rule"><em>3</em><div><strong id="rule3">吹到 100%，当场炸锅</strong><p id="rule3p">本轮归零，之前到手的钱保留。</p></div></div>
+ <button class="primary read">懂了！</button>
+</dialog>
+<dialog id="paper">
+ <button class="round close" aria-label="关闭">×</button>
+ <img alt="泡沫日报融资战报" id="preview">
+ <div class="savebar"><button class="primary" id="save">保存战报</button><button class="secondary" id="challenge">复制挑战</button></div>
+ <div id="feedback"></div>
+</dialog>
+<noscript>请开启 JavaScript 以开始游戏。</noscript>
+<script src="src/audio.js"></script>
+<script src="src/deals.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/poster.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
