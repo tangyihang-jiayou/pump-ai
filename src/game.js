@@ -15,7 +15,7 @@
   let best=Number(load('best'))||0, muted=load('mute')==='1'
   let deck, index, card, startTime, resultAt, stamp, active, seed, report
   let nextPhase, lastStage, lastShown, lastLine, lastAlarm
-  let label='最高融资'
+  const label='最高融资'
   const update=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text}
   function sound(){
     audio.mute(muted)
@@ -72,6 +72,7 @@
   }
   function prepare(i){
     card=deck[i];index=i
+    for(const key of ['panic','burst','gold']) if(!art[key])loadArt(key)
     st.p=0;st.bet=card.bet;lastAlarm=0;lastStage=-1
     delete root.dataset.quality
     phase('ready')
@@ -198,9 +199,12 @@
     if(st.phase==='choice'){st.wager='skip';finish();return}
     if(st.phase!=='end')return
     audio.unlock();audio.click()
-    $('feedback').textContent='';$('paper').showModal()
+    $('preview').removeAttribute('src')
+    $('save').hidden=true
+    $('feedback').textContent='正在排印战报…';$('paper').showModal()
     try{
-      await document.fonts.ready
+      await Promise.all([document.fonts.ready,loadArt('city'),loadArt(st.amount>=100?'gold':'burst')])
+      if(!art.city)throw new Error('Backdrop unavailable')
       const sheet=makePoster(report)
       $('preview').src=sheet.toDataURL('image/png')
       $('save').hidden=false
@@ -299,22 +303,30 @@
     Scene.render(st,t)
     requestAnimationFrame(run)
   }
+  const pending={}
+  function loadArt(key,priority='auto'){
+    if(art[key])return Promise.resolve(art[key])
+    if(pending[key])return pending[key]
+    pending[key]=new Promise(resolve=>{
+      const im=new Image()
+      im.fetchPriority=priority
+      im.onload=()=>{art[key]=im;resolve(im)}
+      im.onerror=()=>{delete pending[key];resolve(null)}
+      im.src='assets/'+key+'.webp'
+    })
+    return pending[key]
+  }
   async function boot(){
     sound()
-    const keys=['boss','panic','burst','gold','logo','mobile','city']
-    const images=keys.map(key=>new Promise((resolve,reject)=>{
-      const im=art[key]=new Image()
-      im.onload=resolve;im.onerror=reject;im.src='assets/'+key+'.webp'
-    }))
-    try{
-      await Promise.all([...images,document.fonts.load('24px Heavy'),document.fonts.load('24px Lilita')])
-    }catch{
-      if(keys.some(k=>!art[k].naturalWidth)){
-        $('loader').innerHTML='<button class="primary">重新加载</button>'
-        $('loader').firstElementChild.onclick=()=>location.reload()
-        return
-      }
+    const hero=await Promise.all(['boss','logo'].map(k=>loadArt(k,'high')))
+    if(hero.includes(null)){
+      $('loader').innerHTML='<button class="primary">重新加载</button>'
+      $('loader').firstElementChild.onclick=()=>location.reload()
+      return
     }
+    // Later poses and the poster backdrop should never hold up the first input.
+    for(const key of ['panic','burst','gold']) loadArt(key)
+    loadArt('city','low')
     Scene.init(art);home();run(performance.now())
   }
   boot()

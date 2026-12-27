@@ -6,7 +6,7 @@
   const clamp=x=>Math.max(0,Math.min(1,x))
   const palette=['#ffdc18','#fc2251','#fe80d4','#48f7e0','#fcfdfa','#5c48fc']
   const reduced=matchMedia('(prefers-reduced-motion:reduce)')
-  let canvas, c, sky, w, h, u, cx, cy, art, last=0, sprites, baseSize, py, px
+  let canvas, c, sky, w, h, u, cx, cy, art, last=0, sprites, baseSize
   let now=0, particles=[], recent=null, previous='', lastBeat=-1
   const rays = Array.from({length:64},(_,i)=>[TAU*i/64+rand(-.03,.03),rand(.008,.06),rand(.1,.38),rand(0,10)])
   const pan={x:0,y:0}
@@ -275,7 +275,7 @@
       c.restore()
     }
     c.save();c.translate(x,y);c.rotate(tilt)
-    c.drawImage(art[type],-s*.5,-s*.5,s,s)
+    c.drawImage(art[type]||art.boss,-s*.5,-s*.5,s,s)
     if(type==='boss'||type==='gold'){
       glint(s*.118,-s*.477,s*(.034+.022*cos(t*4)),t*.5,'white')
       glint(-s*.277,-s*.194,s*(.029+.021*sin(t*4.24)),.1,'white')

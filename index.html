@@ -10,9 +10,11 @@
 <meta property="og:description" content="试试把 AI 公司的估值吹上天。五轮融资，最后一把，你敢赌吗？">
 <meta property="og:image" content="https://tangyihang-jiayou.github.io/pump-ai/assets/cover.jpg">
 <link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preload" as="image" media="(max-aspect-ratio:4/5)" href="assets/mobile.webp">
+<link rel="preload" as="image" media="(min-aspect-ratio:4/5)" href="assets/city.webp">
 <link rel="stylesheet" href="./style.css">
-<link rel="preload" as="image" href="assets/boss.webp">
-<link rel="preload" as="image" href="assets/logo.webp">
+<link rel="preload" as="image" fetchpriority="high" href="assets/boss.webp">
+<link rel="preload" as="image" fetchpriority="high" href="assets/logo.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/heavy.woff2" crossorigin>
 </head>
 <body>
@@ -119,10 +121,10 @@
  <div id="feedback"></div>
 </dialog>
 <noscript>请开启 JavaScript 以开始游戏。</noscript>
-<script src="src/audio.js"></script>
-<script src="src/deals.js"></script>
-<script src="src/scene.js"></script>
-<script src="src/poster.js"></script>
-<script src="src/game.js"></script>
+<script defer src="src/audio.js"></script>
+<script defer src="src/deals.js"></script>
+<script defer src="src/scene.js"></script>
+<script defer src="src/poster.js"></script>
+<script defer src="src/game.js"></script>
 </body>
 </html>

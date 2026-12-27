@@ -47,7 +47,7 @@
     const tau = Math.PI * 2;
     const stamp = wager === 'lost' ? '对赌归零' : wager === 'won' ? '对赌翻倍' :
       won ? '百亿达成' : '未满百亿';
-    const pig = won ? images.gold : (amount < 30 ? images.burst : images.boss);
+    const pig = (won ? images.gold : (amount < 30 ? images.burst : images.boss)) || images.boss;
     const format = n => String(Math.round(n * 10) / 10);
     const box = (x, y, w, h, color = ink) => {
       ctx.fillStyle = color;
